@@ -1,0 +1,41 @@
+# --- Data, model, log: JANGAN di-commit (consent, ukuran, lisensi) ---
+data/
+models/
+logs/
+eval/data/
+training/data/
+bench/results/
+*.wav
+*.mp3
+*.flac
+*.opus
+*.ogg
+*.m4a
+*.parquet
+checkpoint*/
+*.ckpt
+*.safetensors
+*.bin
+
+# --- Dokumen Markdown: hanya README yang di-commit (permintaan AK, 2026-12-08) ---
+# Konsekuensi: CLAUDE.md, docs/decisions.md, docs/ai_usage/, docs/notes/ TIDAK ikut ke GitHub,
+# jadi harus dibagikan ke tim lewat jalur lain (mis. Drive).
+*.md
+!README.md
+
+# --- Rahasia & preferensi pribadi ---
+.env
+CLAUDE.local.md
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

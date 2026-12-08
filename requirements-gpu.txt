@@ -1,0 +1,5 @@
+# Library CUDA untuk faster-whisper di GPU NVIDIA, dari PyPI resmi NVIDIA.
+# Tidak perlu install CUDA Toolkit ke sistem. Ukuran total kurang lebih 1-1,5 GB.
+# DLL-nya didaftarkan saat runtime oleh app/asr/cuda_dll.py.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.29.0.40

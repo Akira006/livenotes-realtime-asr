@@ -1,0 +1,4 @@
+# Untuk unit test logic murni (juga dipakai CI). Tidak butuh model atau GPU.
+pytest==9.2.0
+PyYAML==6.0.4
+numpy==2.5.5

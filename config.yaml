@@ -1,0 +1,49 @@
+# =====================================================================
+# LiveNotes: SATU file config untuk semua parameter (aturan prompt §3.6)
+# Semua angka adalah NILAI AWAL dari desain (§8), bukan hasil pengukuran.
+# =====================================================================
+
+asr:
+  # Ukuran model ditentukan tim dari hasil benchmark P0 (lihat docs/decisions.md).
+  model_size: small            # small | medium | large-v3-turbo
+  checkpoint: pretrained       # "pretrained" atau path model CTranslate2 hasil fine-tune
+  device: cuda                 # cuda | cpu
+  compute_type: float16        # GPU: float16 / int8_float16 · CPU: int8
+  # Bahasa: variabel eksperimen E6. "id" = dipaksa Indonesia, null = auto-detect.
+  # JANGAN di-hardcode di kode; selalu baca dari sini.
+  language: id
+  beam_size: 5
+  model_dir: models            # folder unduhan model (di-gitignore)
+
+streaming:
+  min_chunk_sec: 1.0           # interval inference selama speech aktif
+  buffer_trim_sec: 15.0        # batas panjang buffer sebelum dipotong
+  vad_threshold: 0.5           # Silero VAD
+
+audio:
+  sample_rate: 16000           # target setelah resample
+  frame_ms: 30                 # ukuran frame callback capture
+
+post:
+  headset_mode: true           # true = echo dedup nonaktif
+  masking_enabled: true
+  fuzzy_th: 90
+  k_right: 3
+  context_timeout_sec: 2.0
+
+bench:
+  # Konfigurasi benchmark P0 (MODE SPRINT: medium dilewati kecuali diminta).
+  # Setiap entri = satu kombinasi model/device/compute_type yang diuji.
+  configs:
+    - {model_size: small,          device: cuda, compute_type: float16}
+    - {model_size: small,          device: cuda, compute_type: int8_float16}
+    - {model_size: large-v3-turbo, device: cuda, compute_type: float16}
+    - {model_size: large-v3-turbo, device: cuda, compute_type: int8_float16}
+    - {model_size: small,          device: cpu,  compute_type: int8}
+  audio_dir: eval/data/bench   # taruh WAV uji di sini
+  results_dir: bench/results
+  # Simulasi pola streaming: setiap step, buffer bertambah min_chunk_sec.
+  # Saat buffer > buffer_trim_sec, buffer dipotong sehingga tersisa trim_keep_sec.
+  # Ini PENDEKATAN dari pemotongan LocalAgreement (yang memotong di batas kalimat committed).
+  trim_keep_sec: 5.0
+  max_audio_sec: 120           # batasi durasi audio per run supaya benchmark tidak terlalu lama

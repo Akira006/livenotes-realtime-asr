@@ -1,0 +1,22 @@
+# Dependency aplikasi (tanpa PyTorch). Versi di-pin dari environment yang sudah diuji
+# di target machine (2026-12-08, Python 3.12). Tambah dependency hanya lewat PR + alasan.
+
+# --- ASR ---
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+# faster-whisper 1.2.1 memanggil av.open(metadata_errors=...), yang tidak didukung av 19.
+# Dikunci ke 15.x setelah error nyata saat benchmark P0.
+av==15.1.0
+onnxruntime==1.32.0        # Silero VAD versi ONNX (dibawa faster-whisper)
+numpy==2.5.5
+
+# --- Config & metrics ---
+PyYAML==6.0.4
+psutil==7.2.2
+nvidia-ml-py==13.615.71    # baca VRAM untuk benchmark
+
+# --- Ditambahkan di fase berikutnya ---
+# P1: sounddevice, PyAudioWPatch, soxr
+# P4: fastapi, uvicorn
+# P5: jiwer, pandas, matplotlib
+# P6: rapidfuzz
